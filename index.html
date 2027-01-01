@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="kn">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ಶ್ರೀ ಕನ್ನಡ ಜಾತಕ ದರ್ಶಿನಿ - ವೆಬ್ ಜಾತಕ ತಂತ್ರಾಂಶ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Serif+Kannada:wght@600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <header class="app-header no-print">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">☸</span>
+        <div>
+          <h1>ಶ್ರೀ ಕನ್ನಡ ಜಾತಕ ದರ್ಶಿನಿ</h1>
+          <p class="subtitle">ದಕ್ಷಿಣ ಭಾರತೀಯ ಶೈಲಿಯ ವೈದಿಕ ಜಾತಕ ಮತ್ತು ಪಂಚಾಂಗ ತಂತ್ರಾಂಶ</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="btn-sample" class="btn btn-outline">ಮಾದರಿ ಜಾತಕ</button>
+        <button type="button" id="btn-print" class="btn btn-primary" disabled>ಮುದ್ರಿಸಿ / PDF ಉಳಿಸಿ</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ಜನ್ಮ ವಿವರಗಳ ನಮೂನೆ (Input Form) -->
+    <section class="card form-card no-print" aria-labelledby="form-heading">
+      <h2 id="form-heading" class="section-title">ಜನ್ಮ ವಿವರಗಳನ್ನು ನಮೂದಿಸಿ</h2>
+      <form id="jataka-form" class="jataka-form">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="person-name">ಹೆಸರು (Name)</label>
+            <input type="text" id="person-name" placeholder="ಉದಾ: ಮಂಜುನಾಥ್" required />
+          </div>
+
+          <div class="form-group">
+            <label for="birth-date">ಜನ್ಮ ದಿನಾಂಕ</label>
+            <input type="date" id="birth-date" required />
+          </div>
+
+          <div class="form-group">
+            <label for="birth-hour">ಜನ್ಮ ಸಮಯ (AM / PM)</label>
+            <div class="time-row">
+              <select id="birth-hour" aria-label="ಗಂಟೆ"></select>
+              <select id="birth-minute" aria-label="ನಿಮಿಷ"></select>
+              <select id="birth-ampm" aria-label="AM ಅಥವಾ PM">
+                <option value="AM">AM (ಬೆಳಗ್ಗೆ)</option>
+                <option value="PM">PM (ಮಧ್ಯಾಹ್ನ/ರಾತ್ರಿ)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group place-group">
+            <label for="place-search">ಜನ್ಮ ಸ್ಥಳ (ಊರು/ನಗರ ಟೈಪ್ ಮಾಡಿ)</label>
+            <input type="text" id="place-search" placeholder="ಉದಾ: ಶೃಂಗೇರಿ, ಪುತ್ತೂರು, ಬೆಂಗಳೂರು..."
+              value="ಬೆಂಗಳೂರು (Bengaluru)" autocomplete="off" />
+            <ul id="place-suggestions" class="place-suggestions hidden" role="listbox"></ul>
+          </div>
+
+          <div class="form-group">
+            <label for="latitude">ಅಕ್ಷಾಂಶ (Latitude)</label>
+            <input type="number" id="latitude" step="0.0001" value="12.9716" required />
+          </div>
+
+          <div class="form-group">
+            <label for="longitude">ರೇಖಾಂಶ (Longitude)</label>
+            <input type="number" id="longitude" step="0.0001" value="77.5946" required />
+          </div>
+
+          <div class="form-group">
+            <label for="timezone">ಸಮಯ ವಲಯ (IST = +5.5)</label>
+            <input type="number" id="timezone" step="0.5" value="5.5" required />
+          </div>
+
+          <div class="form-group form-submit-wrap">
+            <button type="submit" class="btn btn-primary btn-generate">ಜಾತಕ ರಚಿಸಿ</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- ಜಾತಕ ಫಲಿತಾಂಶ (Jataka Output) -->
+    <div id="jataka-output" class="jataka-output hidden">
+      <!-- ಮುದ್ರಣ ಶೀರ್ಷಿಕೆ (Print Header) -->
+      <div class="print-header only-print">
+        <div class="print-om">॥ ಶ್ರೀ ಗಣೇಶಾಯ ನಮಃ ॥</div>
+        <h2>ಜನ್ಮ ಕುಂಡಲಿ ಮತ್ತು ಪಂಚಾಂಗ ವಿವರ</h2>
+      </div>
+
+      <!-- ವ್ಯಕ್ತಿಗತ ಮತ್ತು ಪಂಚಾಂಗ ವಿವರಗಳು -->
+      <section class="card summary-card">
+        <div class="summary-header">
+          <div>
+            <h2 id="out-name" class="person-title">-</h2>
+            <p id="out-birth-meta" class="birth-meta">-</p>
+          </div>
+          <div class="ayanamsa-badge">
+            <span>ಲಹಿರಿ ಅಯನಾಂಶ:</span>
+            <strong id="out-ayanamsa">-</strong>
+          </div>
+        </div>
+
+        <div class="panchanga-grid" id="panchanga-grid">
+          <!-- JS ನಿಂದ ತುಂಬಲ್ಪಡುತ್ತದೆ -->
+        </div>
+      </section>
+
+      <!-- ರಾಶಿ (D1) ಮತ್ತು ನವಾಂಶ (D9) ಕುಂಡಲಿಗಳು -->
+      <section class="charts-row">
+        <div class="card chart-card">
+          <h3 class="chart-heading">ರಾಶಿ ಕುಂಡಲಿ (D-1)</h3>
+          <div id="rashi-chart" class="south-chart"></div>
+        </div>
+
+        <div class="card chart-card">
+          <h3 class="chart-heading">ನವಾಂಶ ಕುಂಡಲಿ (D-9)</h3>
+          <div id="navamsha-chart" class="south-chart"></div>
+        </div>
+      </section>
+
+      <!-- ಪ್ರಸ್ತುತ ಗೋಚಾರ ಅಲರ್ಟ್ (Transit Alerts) -->
+      <section class="card">
+        <div class="dasha-header">
+          <h3 class="section-title">ಪ್ರಸ್ತುತ ಗೋಚಾರ ಅಲರ್ಟ್ (ಸಾಡೇಸಾತಿ / ಅಷ್ಟಮ ಶನಿ / ಗುರುಬಲ)</h3>
+          <span id="gochar-date" class="dasha-hint">-</span>
+        </div>
+        <div id="gochar-grid" class="gochar-grid"></div>
+      </section>
+
+      <!-- ಗ್ರಹ ಸ್ಥಿತಿ ಪಟ್ಟಿ (Planetary Positions) -->
+      <section class="card">
+        <h3 class="section-title">ಗ್ರಹ ಸ್ಥಿತಿ ಮತ್ತು ನಕ್ಷತ್ರ ವಿವರ (Graha Sthiti)</h3>
+        <div class="table-wrap">
+          <table class="data-table" id="graha-table">
+            <thead>
+              <tr>
+                <th>ಗ್ರಹ</th>
+                <th>ರಾಶಿ</th>
+                <th>ಅಂಶ (ಡಿಗ್ರಿ)</th>
+                <th>ಭಾವ</th>
+                <th>ನಕ್ಷತ್ರ</th>
+                <th>ಪಾದ</th>
+                <th>ನವಾಂಶ</th>
+                <th>ಮೈತ್ರಿ / ಶತ್ರುತ್ವ</th>
+                <th>ಸ್ಥಿತಿ</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ಯೋಗ ಮತ್ತು ದೋಷ ವಿವರಣೆ (Yogas & Doshas) -->
+      <section class="card">
+        <h3 class="section-title">ಪ್ರಮುಖ ಯೋಗಗಳು, ದೋಷಗಳು ಮತ್ತು ಪರಿಣಾಮಗಳು</h3>
+        <div id="yoga-dosha-grid" class="yoga-grid"></div>
+      </section>
+
+      <!-- ದಶಾ ಸಂಧಿ ವಿವರಣೆ (Dasha Sandhi) -->
+      <section class="card">
+        <h3 class="section-title">ದಶಾ ಸಂಧಿ ಕಾಲಗಳು ಮತ್ತು ಪರಿಣಾಮಗಳು (Dasha Sandhi)</h3>
+        <p class="dasha-hint" style="margin-bottom: 1rem;">ಒಂದು ಮಹಾದಶೆ ಮುಗಿದು ಇನ್ನೊಂದು ಮಹಾದಶೆ ಆರಂಭವಾಗುವ ಸುಮಾರು ±6 ತಿಂಗಳ
+          ಸಂಧಿ ಕಾಲದ ವಿವರ</p>
+        <div id="sandhi-grid" class="sandhi-grid"></div>
+      </section>
+
+      <!-- ತೊಂದರೆ ವಿಶ್ಲೇಷಣೆ ಮತ್ತು ಸರಳ ಪರಿಹಾರಗಳು (Problem & Remedy Finder) -->
+      <section class="card">
+        <h3 class="section-title">ತೊಂದರೆಗಳ ವಿಶ್ಲೇಷಣೆ ಮತ್ತು ಸರಳ ಪ್ರಾಯೋಗಿಕ ಪರಿಹಾರಗಳು</h3>
+        <p class="dasha-hint" style="margin-bottom: 1rem;">ಪ್ರಸ್ತುತ ದಶಾ-ಭುಕ್ತಿ, ದುರ್ಬಲ ಭಾವಗಳು, ಅಸ್ತಂಗತ ಗ್ರಹಗಳು ಮತ್ತು
+          ಬಾಧಕಾಧಿಪತಿ ಆಧಾರಿತ ಪರಿಹಾರ ಮಾರ್ಗದರ್ಶಿ</p>
+        <div id="problems-remedies-grid" class="problems-grid"></div>
+      </section>
+
+      <!-- ಜೀವನದ ಪ್ರಮುಖ ಘಟನೆಗಳು (Life Events Forecast) -->
+      <section class="card">
+        <h3 class="section-title">ಜೀವನದ ಪ್ರಮುಖ ಘಟನೆಗಳು ಮತ್ತು ವಯಸ್ಸಿನ ಮುನ್ಸೂಚನೆ</h3>
+        <p class="dasha-hint" style="margin-bottom: 1rem;">ವಿಂಶೋತ್ತರಿ ದಶಾ-ಭುಕ್ತಿ ಹಾಗೂ ಭಾವಾಧಿಪತ್ಯ ಆಧಾರಿತ ಜೀವನದ ಪ್ರಮುಖ ಶುಭ
+          ಮತ್ತು ಎಚ್ಚರಿಕೆ ಘಟ್ಟಗಳು</p>
+        <div id="life-events-grid" class="events-grid"></div>
+      </section>
+
+      <!-- ವಿಂಶೋತ್ತರಿ ದಶಾ (Vimshottari Dasha) -->
+      <section class="card page-break-before">
+        <div class="dasha-header">
+          <h3 class="section-title">ವಿಂಶೋತ್ತರಿ ಮಹಾದಶಾ ಮತ್ತು ಅಂತರ್ದಶಾ</h3>
+          <p class="dasha-hint no-print">ಅಂತರ್ದಶಾ ವಿವರಗಳನ್ನು ನೋಡಲು ಯಾವುದೇ ಮಹಾದಶೆಯ ಮೇಲೆ ಕ್ಲಿಕ್ ಮಾಡಿ</p>
+        </div>
+        <div id="dasha-container" class="dasha-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="app-footer no-print">
+    <p>ಶ್ರೀ ಕನ್ನಡ ಜಾತಕ ದರ್ಶಿನಿ • ಲಹಿರಿ (ಚಿತ್ರಪಕ್ಷ) ಅಯನಾಂಶ ಆಧಾರಿತ ವೈದಿಕ ಗಣಿತ</p>
+  </footer>
+
+  <script src="kannada-data.js"></script>
+  <script src="astro-engine.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
